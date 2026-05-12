@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CTRL+ALT+WIN | Verify Mode</title>
+    <style>
+        :root {
+            --gold: #ffd700;
+            --blue: #00d4ff;
+            --red: #ff0000;
+            --green: #00ff87;
+            --bg: #020024;
+        }
+
+        body {
+            background: var(--bg);
+            background: radial-gradient(circle, #090979 0%, #020024 100%);
+            color: white;
+            font-family: 'Arial Black', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .question-section { display: none; width: 90%; max-width: 600px; text-align: center; }
+        .active { display: block; animation: fadeIn 0.5s; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+        input[type="text"] {
+            background: rgba(0,0,0,0.7);
+            border: 4px solid var(--blue);
+            padding: 20px;
+            width: 90%;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.5rem;
+            text-align: center;
+            outline: none;
+            text-transform: uppercase;
+        }
+
+        /* Verification Messages */
+        .msg { display: none; font-size: 2rem; margin: 20px 0; font-weight: bold; line-height: 1.2; }
+        
+        .steal-msg { color: var(--red); text-shadow: 0 0 20px var(--red); animation: blink 0.3s infinite; }
+        .correct-msg { color: var(--green); text-shadow: 0 0 15px var(--green); }
+
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.1; } 100% { opacity: 1; } }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            text-transform: uppercase;
+            border: none;
+            font-weight: bold;
+        }
+
+        .verify-btn { background: var(--blue); color: white; box-shadow: 0 0 15px var(--blue); }
+        .next-btn { display: none; background: var(--gold); color: black; box-shadow: 0 0 20px var(--gold); }
+
+        .host { color: var(--gold); letter-spacing: 2px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <div id="q1" class="question-section active" data-answer="Information and Communication Technology">
+        <div class="host">EDGAR: ROUND 1</div>
+        <h2>What does ICT stand for?</h2>
+        <input type="text" placeholder="ENTER ANSWER..." id="i1">
+        <div class="msg steal-msg">WRONG WRONG WRONG!<br>CHANCE TO STEAL!</div>
+        <div class="msg correct-msg">CORRECT!</div>
+        <button class="btn verify-btn" onclick="checkAnswer('q1')">VERIFY ANSWER</button>
+        <button class="btn next-btn" onclick="nextQuestion('q1', 'q2')">PROCEED TO ROUND 2 ➡️</button>
+    </div>
+
+    <div id="q2" class="question-section" data-answer="Artificial Intelligence">
+        <div class="host">CLARK: ROUND 2</div>
+        <h2>What does AI stand for?</h2>
+        <input type="text" placeholder="ENTER ANSWER..." id="i2">
+        <div class="msg steal-msg">WRONG WRONG WRONG!<br>CHANCE TO STEAL!</div>
+        <div class="msg correct-msg">CORRECT!</div>
+        <button class="btn verify-btn" onclick="checkAnswer('q2')">VERIFY ANSWER</button>
+        <button class="btn next-btn" onclick="nextQuestion('q2', 'q3')">PROCEED TO ROUND 3 ➡️</button>
+    </div>
+
+    <div id="q3" class="question-section" data-answer="TikTok">
+        <div class="host">EDGAR: ROUND 3</div>
+        <h2>App for short-form videos and 'FYP'?</h2>
+        <input type="text" placeholder="ENTER ANSWER..." id="i3">
+        <div class="msg steal-msg">WRONG WRONG WRONG!<br>CHANCE TO STEAL!</div>
+        <div class="msg correct-msg">CORRECT!</div>
+        <button class="btn verify-btn" onclick="checkAnswer('q3')">VERIFY ANSWER</button>
+        <button class="btn next-btn" onclick="nextQuestion('q3', 'win')">CLAIM THE BILLION 💰</button>
+    </div>
+
+    <div id="win" class="question-section">
+        <h1 style="color: var(--gold); font-size: 3rem;">🏆 BILLIONAIRE! 🏆</h1>
+        <button class="btn" style="background:white;" onclick="location.reload()">RESTART GAME</button>
+    </div>
+
+    <script>
+        function checkAnswer(sectionId) {
+            const section = document.getElementById(sectionId);
+            const userInput = section.querySelector('input').value.trim().toLowerCase();
+            const correctAnswer = section.getAttribute('data-answer').toLowerCase();
+            
+            const stealMsg = section.querySelector('.steal-msg');
+            const correctMsg = section.querySelector('.correct-msg');
+            const verifyBtn = section.querySelector('.verify-btn');
+            const nextBtn = section.querySelector('.next-btn');
+
+            // Hide everything first to reset
+            stealMsg.style.display = 'none';
+            correctMsg.style.display = 'none';
+
+            if (userInput === correctAnswer) {
+                correctMsg.style.display = 'block';
+                verifyBtn.style.display = 'none';
+                nextBtn.style.display = 'inline-block';
+            } else {
+                stealMsg.style.display = 'block';
+            }
+        }
+
+        function nextQuestion(currentId, nextId) {
+            document.getElementById(currentId).classList.remove('active');
+            document.getElementById(nextId).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
